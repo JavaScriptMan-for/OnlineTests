@@ -2,19 +2,18 @@ import { Request, Response } from 'express';
 import { RegisterBodyType, LoginBodyType } from '@/types/body.types';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import crypto from 'crypto'
+import crypto from 'crypto';
 
 import User from '@/models/User.model';
 import RefreshTokens from '@/models/RefreshTokens.model';
 
-const ACCESS_SECRET_KEY = process.env.ACCESS_SECRET_KEY || '';
-const REFRESH_SECRET_KEY = process.env.REFRESH_SECRET_KEY || '';
-
+const ACCESS_SECRET_KEY = process.env.ACCESS_SECRET_KEY!;
+const REFRESH_SECRET_KEY = process.env.REFRESH_SECRET_KEY!;
 
 class AuthController {
- private hashToken (t: string) {
-    return crypto.createHash('sha256').update(t).digest('hex')
-}
+  private hashToken(t: string) {
+    return crypto.createHash('sha256').update(t).digest('hex');
+  }
 
   public async register(req: Request<{}, {}, RegisterBodyType>, res: Response) {
     try {
@@ -73,20 +72,19 @@ class AuthController {
       return res
         .status(200)
         .cookie('refresh_token', refresh_token, {
-        httpOnly: true,
-        secure: process.env.PROJECT_MODE === 'production',
-        sameSite: 'strict',
-        maxAge: 30 * 24 * 60 * 60 * 1000,
-        path: '/api/auth',
+          httpOnly: true,
+          secure: process.env.PROJECT_MODE === 'production',
+          sameSite: 'strict',
+          maxAge: 30 * 24 * 60 * 60 * 1000,
+          path: '/api/auth',
         })
         .json({
           message: 'Пользователь успешно создан!',
           data: { token: access_token },
-        })
+        });
     } catch (error) {
       console.error(error);
-      res
-      .status(500).json({ message: 'Ошибка сервера' });
+      res.status(500).json({ message: 'Ошибка сервера' });
     }
   }
   public async login(req: Request<{}, {}, LoginBodyType>, res: Response) {
@@ -137,16 +135,90 @@ class AuthController {
       return res
         .status(200)
         .cookie('refresh_token', refresh_token, {
-            httpOnly: true,
-            secure: process.env.PROJECT_MODE === 'production',
-            sameSite: 'strict',
-            maxAge: 30 * 24 * 60 * 60 * 1000,
-            path: '/api/auth',
+          httpOnly: true,
+          secure: process.env.PROJECT_MODE === 'production',
+          sameSite: 'strict',
+          maxAge: 30 * 24 * 60 * 60 * 1000,
+          path: '/api/auth',
         })
         .json({
           message: 'Вы успешно вошли в аккаунт!',
           data: { token: access_token },
+        });
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ message: 'Ошибка сервера' });
+    }
+  }
+  public async refresh(req: Request, res: Response) {
+    try {
+      const refresh_token = req.cookies.refresh_token;
+      if (!refresh_token)
+        return res.status(401).json({ message: 'Вы не авторизованы' });
+
+      let decoded: { userId: string };
+
+      try {
+        decoded = jwt.verify(refresh_token, REFRESH_SECRET_KEY) as {
+          userId: string;
+        };
+      } catch (error) {
+        return res.status(401).json({ message: 'Вы не авторизованы' });
+      }
+
+      const user = await User.findOne({ _id: decoded.userId });
+      if (!user) return res.status(401).json({ message: 'Вы не авторизованы' });
+
+      const hash = await RefreshTokens.findOne({
+        userId: user._id,
+        token: this.hashToken(refresh_token),
+      });
+      if (!hash) return res.status(401).json({ message: 'Вы не авторизованы' });
+
+      await RefreshTokens.deleteOne({ _id: hash._id });
+
+      const new_refresh_token = jwt.sign(
+            {
+                userId: user._id,
+                createdAt: Date.now(),
+            },
+            REFRESH_SECRET_KEY,
+            { expiresIn: '30d' }
+        );
+
+      const saved_new_refresh_token = new RefreshTokens({
+        userId: user._id,
+        token: this.hashToken(new_refresh_token),
+        createdAt: Date.now(),
+        expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+      });
+      await saved_new_refresh_token.save();
+
+      const new_access_token = jwt.sign(
+        {
+          email: user.email,
+          userId: user._id,
+          fullname: user.fullname,
+          role: user.role,
+          subjects: user.subjects,
+        },
+        ACCESS_SECRET_KEY,
+        { expiresIn: '24h' }
+      );
+
+      return res
+        .status(200)
+        .cookie('refresh_token', new_refresh_token, {
+          httpOnly: true,
+          secure: process.env.PROJECT_MODE === 'production',
+          sameSite: 'strict',
+          maxAge: 30 * 24 * 60 * 60 * 1000,
+          path: '/api/auth',
         })
+        .json({
+          message: 'Успешная генерация access token',
+          data: { token: new_access_token },
+        });
     } catch (error) {
       console.error(error);
       res.status(500).json({ message: 'Ошибка сервера' });
