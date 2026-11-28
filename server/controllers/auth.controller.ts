@@ -10,6 +10,8 @@ import RefreshTokens from '@/models/RefreshTokens.model';
 const ACCESS_SECRET_KEY = process.env.ACCESS_SECRET_KEY!;
 const REFRESH_SECRET_KEY = process.env.REFRESH_SECRET_KEY!;
 
+const REFRESH_TOKEN_NAME = process.env.REFRESH_TOKEN_NAME
+
 class AuthController {
   private hashToken(t: string) {
     return crypto.createHash('sha256').update(t).digest('hex');
@@ -71,12 +73,12 @@ class AuthController {
 
       return res
         .status(200)
-        .cookie('refresh_token', refresh_token, {
+        .cookie(REFRESH_TOKEN_NAME!, refresh_token, {
           httpOnly: true,
           secure: process.env.PROJECT_MODE === 'production',
           sameSite: 'strict',
           maxAge: 30 * 24 * 60 * 60 * 1000,
-          path: '/api/auth',
+          path: '/api',
         })
         .json({
           message: 'Пользователь успешно создан!',
@@ -134,12 +136,12 @@ class AuthController {
 
       return res
         .status(200)
-        .cookie('refresh_token', refresh_token, {
+        .cookie(REFRESH_TOKEN_NAME!, refresh_token, {
           httpOnly: true,
           secure: process.env.PROJECT_MODE === 'production',
-          sameSite: 'strict',
           maxAge: 30 * 24 * 60 * 60 * 1000,
-          path: '/api/auth',
+          path: '/api',
+          sameSite: 'strict',
         })
         .json({
           message: 'Вы успешно вошли в аккаунт!',
@@ -150,9 +152,17 @@ class AuthController {
       res.status(500).json({ message: 'Ошибка сервера' });
     }
   }
+  public async check_auth(req: Request, res: Response) {
+    const user = req.user;
+    if(!user) return res.status(401).json({message: "Вы не авторизованы!"})
+
+    return res.status(200).json({message: "Вы авторизованы!", data: {
+      ...user
+    }})
+  }
   public async refresh(req: Request, res: Response) {
     try {
-      const refresh_token = req.cookies.refresh_token;
+      const refresh_token = req.cookies[REFRESH_TOKEN_NAME!];
       if (!refresh_token)
         return res.status(401).json({ message: 'Вы не авторизованы' });
 
@@ -208,12 +218,12 @@ class AuthController {
 
       return res
         .status(200)
-        .cookie('refresh_token', new_refresh_token, {
+        .cookie(REFRESH_TOKEN_NAME!, new_refresh_token, {
           httpOnly: true,
           secure: process.env.PROJECT_MODE === 'production',
           sameSite: 'strict',
           maxAge: 30 * 24 * 60 * 60 * 1000,
-          path: '/api/auth',
+          path: '/api',
         })
         .json({
           message: 'Успешная генерация access token',
