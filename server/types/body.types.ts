@@ -1,3 +1,4 @@
+//Auth body types
 export interface RegisterBodyType {
     email: string,
     password: string,
@@ -9,3 +10,5 @@ export interface LoginBodyType {
     email: string,
     password: string
 }
+
+//Tests body types

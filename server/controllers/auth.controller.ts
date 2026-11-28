@@ -10,7 +10,9 @@ import RefreshTokens from '@/models/RefreshTokens.model';
 const ACCESS_SECRET_KEY = process.env.ACCESS_SECRET_KEY!;
 const REFRESH_SECRET_KEY = process.env.REFRESH_SECRET_KEY!;
 
-const REFRESH_TOKEN_NAME = process.env.REFRESH_TOKEN_NAME
+const REFRESH_TOKEN_NAME = process.env.REFRESH_TOKEN_NAME!
+
+
 
 class AuthController {
   private hashToken(t: string) {
@@ -73,7 +75,7 @@ class AuthController {
 
       return res
         .status(200)
-        .cookie(REFRESH_TOKEN_NAME!, refresh_token, {
+        .cookie(REFRESH_TOKEN_NAME, refresh_token, {
           httpOnly: true,
           secure: process.env.PROJECT_MODE === 'production',
           sameSite: 'strict',
@@ -136,7 +138,7 @@ class AuthController {
 
       return res
         .status(200)
-        .cookie(REFRESH_TOKEN_NAME!, refresh_token, {
+        .cookie(REFRESH_TOKEN_NAME, refresh_token, {
           httpOnly: true,
           secure: process.env.PROJECT_MODE === 'production',
           maxAge: 30 * 24 * 60 * 60 * 1000,
@@ -218,7 +220,7 @@ class AuthController {
 
       return res
         .status(200)
-        .cookie(REFRESH_TOKEN_NAME!, new_refresh_token, {
+        .cookie(REFRESH_TOKEN_NAME, new_refresh_token, {
           httpOnly: true,
           secure: process.env.PROJECT_MODE === 'production',
           sameSite: 'strict',

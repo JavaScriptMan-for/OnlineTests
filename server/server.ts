@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 import cookie_parser from "cookie-parser"
 
 import auth_router from '@/routes/auth.routes' 
+import tests_router from "@/routes/tests.routes"
 
 
 const app = express();
@@ -15,6 +16,7 @@ app.use(cookie_parser())
 
 //Routes
 app.use('/api', auth_router)
+app.use('/api', tests_router)
 
 //Env
 const PORT = process.env.PORT || 5000;
