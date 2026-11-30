@@ -1,10 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { TypedUseSelectorHook, useSelector, useDispatch } from 'react-redux';
 import app_slice from '@store/app.slice';
+import auth_slice from "@store/auth.slice"
 
 const store = configureStore({
   reducer: {
     app: app_slice,
+    auth: auth_slice
   },
 });
 
