@@ -6,5 +6,8 @@ const router = Router();
 const controller= new TestsController();
 
 router.post('/create-test', check_auth, controller.create_test.bind(controller))
+router.get('/get-tests', check_auth, controller.get_my_tests.bind(controller))
+router.get('/get-test/:id', check_auth, controller.get_test.bind(controller))
+router.delete('/delete-test/:id', check_auth, controller.delete_test.bind(controller))
 
 export default router;

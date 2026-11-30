@@ -98,8 +98,6 @@ export class Extended extends Question {
     }
 }
 
-
-
 export interface ITest {
     userId: Types.ObjectId,
     name: string,
