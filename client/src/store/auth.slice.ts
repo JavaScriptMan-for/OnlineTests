@@ -4,7 +4,7 @@ import { IUser } from '@/types/server.types';
 
 const initialState: AuthRootState = {
     isAuth: null,
-    user: null
+    user: null,
 };
 
 const auth_slice = createSlice({
@@ -16,7 +16,7 @@ const auth_slice = createSlice({
     },
     setUser(state, action: PayloadAction<IUser>) {
         state.user = action.payload
-    }
+    },
   },
 });
 

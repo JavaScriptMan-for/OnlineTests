@@ -7,7 +7,7 @@ interface Props {
 const AuthButton: FC<Props> = ({ children }) => {
     return (
         <>
-          <button>{children}</button>  
+          <button type="button">{children}</button>  
         </>
     )
 }

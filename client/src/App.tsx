@@ -11,7 +11,7 @@ import NoAuthLayout from './layouts/NoAuth.layout';
 
 import MainPage from '@pages/Main.page';
 import Notfound from '@pages/Notfound';
-import LoginPage from './pages/Login.page';
+import AuthPage from './pages/Auth.page';
 
 const App: FC = () => {
 
@@ -47,7 +47,7 @@ const App: FC = () => {
     <>
       <Routes>
         <Route path='/auth' element={<NoAuthLayout />}>
-          <Route path='login' element={<LoginPage />} />
+          <Route path='login' element={<AuthPage />} />
         </Route>
 
         <Route path="/" element={<AuthLayout />}>
