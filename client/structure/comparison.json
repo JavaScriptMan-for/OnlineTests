@@ -1,0 +1,12 @@
+{
+    "isImage1": false,
+    "isImage2": false,
+
+    "title_first_row": "Title 1",
+    "title_second_row": "Title 2",
+
+    "first_row": ["str1", "str2"],
+    "second_row": ["str1", "str2"],
+
+    "true_variants": [[1,2], [2, 1]]
+}

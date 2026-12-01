@@ -1,0 +1,9 @@
+{
+    "email": "test@mail.com",
+    "password": "pass",
+
+    "fullname": "Миневский Иван Александрович",
+    "role": "teacher",
+    
+    "subjects": ["математика", "информатика", "русский язык"]
+}

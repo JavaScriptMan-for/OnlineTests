@@ -1,0 +1,5 @@
+{
+    "isImage": false,
+    "variants": ["str1", "str2"],
+    "true_variant": 4
+}
