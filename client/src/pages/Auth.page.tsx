@@ -1,6 +1,7 @@
 import { FC, useEffect, useState, useMemo } from "react";
 import "@styles/auth.scss"
 import { Link } from "react-router-dom";
+// import { useMutation } from "@tanstack/react-query";
 
 import AuthButton from "@/components/AuthButton";
 import Select from "@/components/Select";
@@ -39,10 +40,6 @@ const RegisterPart = () => {
     const selectSubject = (subject: string) => {
         setSelectedSubjects(prev => prev.includes(subject.toLowerCase()) == true ? prev.filter(el => el != subject) : [...prev, subject])
     }
-
-    useEffect(() => {
-        console.log(selectedSubjects)
-    }, [selectedSubjects])
 
     const subjects = useMemo(() => {
         if(isExtended) {
@@ -110,8 +107,8 @@ const RegisterPart = () => {
                     {
                         subjects.map((subject, index) =>
                             <div className="one_subject" key={index}>
-                                <label htmlFor={index.toString()}>{subject}</label>
                                 <input onChange={() => selectSubject(subject)} type="checkbox" name={subject} id={index.toString()} />
+                                <label htmlFor={index.toString()}>{subject}</label>
                             </div>
                         )
                     }
@@ -146,7 +143,7 @@ const AuthPage: FC = () => {
                 block.style.justifyContent = 'flex-start'
                 form.style.marginLeft = '4.5vw'
                 form.style.height = '90vh'
-                form.style.marginTop = '200px'
+                form.style.marginTop = '120px'
             } 
         }
     }, [isLogin])

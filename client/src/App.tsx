@@ -1,10 +1,10 @@
 import { FC, useLayoutEffect } from 'react';
-import { ServerData, IUser } from './types/server.types';
-import { useQuery } from '@tanstack/react-query';
-import Cookies from 'js-cookie';
+import { useQuery, useMutation } from '@tanstack/react-query';
 import { Routes, Route } from 'react-router-dom';
 import { useAppDispatch } from './store/store';
 import { setUser, setIsAuth } from './store/auth.slice';
+import AuthMethods from './methods/auth.methods';
+import Cookies from 'js-cookie';
 
 import AuthLayout from './layouts/Auth.layout';
 import NoAuthLayout from './layouts/NoAuth.layout';
@@ -17,30 +17,42 @@ const App: FC = () => {
 
   const dispatch = useAppDispatch()
 
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['check-auth'],
-    queryFn: async () => {
-      const req = await fetch('/api/check-auth', {
-        headers: {
-          "Authorization": `Bearer ${Cookies.get(import.meta.env.VITE_ACCESS_TOKEN_NAME)}`
-        }   
-      })
+    queryFn: AuthMethods.check_auth
+  })
 
-      const res: ServerData<IUser> = await req.json();
-
-      if(!req.ok) throw new Error(res.message)
-
-      return res.data;
-    }
+  const refresh = useMutation({
+    mutationKey: ['refresh'],
+    mutationFn: AuthMethods.refresh
   })
 
   useLayoutEffect(() => {
-    if(isError && !isLoading) {
-      dispatch(setIsAuth(false))
-    } else if(data) {
-      dispatch(setIsAuth(true))
-      dispatch(setUser(data))
+       (async () => {
+    try {
+      if (!isLoading && !isError && data) {
+        dispatch(setIsAuth(true));
+        dispatch(setUser(data));
+        return;
+      }
+
+      await refresh.mutateAsync();
+      Cookies.set(import.meta.env.VITE_ACCESS_TOKEN_NAME, refresh.data?.token || '')
+      const res = await refetch();
+
+
+      console.log(res.data, res.isError)
+      if (res.data && !res.isError) {
+        dispatch(setIsAuth(true));
+        dispatch(setUser(res.data));
+        return;
+      } else {
+        dispatch(setIsAuth(false));
+      }
+    } catch {
+      dispatch(setIsAuth(false));
     }
+  })();
   }, [data, isLoading, isError])
 
   return (

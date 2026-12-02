@@ -7,5 +7,12 @@ export interface IUser {
     password: string,
     fullname: string,
     role: 'teacher' | 'student',
-    subjects: string[]
+    subjects?: string[]
+}
+
+export type LoginData = Pick<IUser, 'email' | 'password'>
+
+export interface ReturnedAuthData {
+    token: string,
+    user: IUser
 }
