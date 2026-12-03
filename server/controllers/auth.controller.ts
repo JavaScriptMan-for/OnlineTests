@@ -84,7 +84,7 @@ class AuthController {
         })
         .json({
           message: 'Пользователь успешно создан!',
-          data: { token: access_token },
+          data: { token: access_token, user: user },
         });
     } catch (error) {
       console.error(error);
@@ -147,7 +147,7 @@ class AuthController {
         })
         .json({
           message: 'Вы успешно вошли в аккаунт!',
-          data: { token: access_token },
+          data: { token: access_token, user: user },
         });
     } catch (error) {
       console.error(error);
@@ -229,7 +229,7 @@ class AuthController {
         })
         .json({
           message: 'Успешная генерация access token',
-          data: { token: new_access_token },
+          data: { token: new_access_token, user: user },
         });
     } catch (error) {
       console.error(error);

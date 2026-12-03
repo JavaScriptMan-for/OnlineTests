@@ -15,7 +15,7 @@ export default class AuthMethods {
 
         const res: ServerData<ReturnedAuthData> = await req.json();
 
-        if(!req) throw new Error(res.message)
+        if(!req.ok) throw new Error(res.message)
 
         Cookies.set(import.meta.env.VITE_ACCESS_TOKEN_NAME, res.data.token)
 

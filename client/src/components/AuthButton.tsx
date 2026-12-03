@@ -1,13 +1,14 @@
 import { FC, ReactNode } from "react";
 
 interface Props {
-    children: ReactNode
+    children: ReactNode,
+    disabled?: boolean
 }
 
-const AuthButton: FC<Props> = ({ children }) => {
+const AuthButton: FC<Props> = ({ children, disabled }) => {
     return (
         <>
-          <button type="button">{children}</button>  
+          <button disabled={disabled ? true : false}>{children}</button>  
         </>
     )
 }

@@ -105,6 +105,7 @@
             color: white;
             font-family: "Montserrat", sans-serif;
             font-size: 18px;
+            margin-bottom: 20px;
 
             a {
                 font-family: "Montserrat-Bold", sans-serif;
@@ -161,6 +162,32 @@
             color: rgb(196, 194, 194);
         }
     }
+
+    .server-error {
+        color: rgb(97, 8, 8);
+        font-family: "Montserrat-Bold", sans-serif;
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: 10px;
+        margin: 0 auto;
+    }
+
+    .success {
+        color: rgb(5, 148, 53);
+        font-family: "Montserrat-Bold", sans-serif;
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: 10px;
+        margin: 0 auto;
+    }
+
+    .validation-error {
+        color: rgb(126, 11, 11);
+        font-family: "Montserrat", sans-serif;
+        font-weight: bold;
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
 }
 
 button {
@@ -178,6 +205,10 @@ button {
 
     &:hover {
         background-color: rgb(135, 179, 171);
+    }
+
+    &:disabled {
+        background-color: rgb(65, 63, 63);
     }
 }
 
