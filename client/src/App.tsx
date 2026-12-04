@@ -28,32 +28,39 @@ const App: FC = () => {
   })
 
   useLayoutEffect(() => {
-       (async () => {
-    try {
-      if (!isLoading && !isError && data) {
-        dispatch(setIsAuth(true));
-        dispatch(setUser(data));
-        return;
-      }
 
-      await refresh.mutateAsync();
-      Cookies.set(import.meta.env.VITE_ACCESS_TOKEN_NAME, refresh.data?.token || '')
+  const initAuth = async () => {
+    if (isLoading) return;
+
+    if (data && !isError) {
+      dispatch(setIsAuth(true));
+      dispatch(setUser(data));
+      return;
+    }
+
+    try {
+      const refreshRes = await refresh.mutateAsync();
+
+      const token = refreshRes?.token;
+      if (!token) throw new Error('No token');
+
+      Cookies.set(import.meta.env.VITE_ACCESS_TOKEN_NAME, token);
+
       const res = await refetch();
 
-
-      console.log(res.data, res.isError)
       if (res.data && !res.isError) {
         dispatch(setIsAuth(true));
         dispatch(setUser(res.data));
-        return;
       } else {
         dispatch(setIsAuth(false));
       }
     } catch {
-      dispatch(setIsAuth(false));
+      console.error("Ошибка проверки авторизации")
     }
-  })();
-  }, [data, isLoading, isError])
+  };
+
+  initAuth();
+}, [data, isLoading, isError])
 
   return (
     <>

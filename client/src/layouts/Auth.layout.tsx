@@ -1,7 +1,10 @@
 import { FC, useEffect } from "react";
-import { Outlet } from "react-router-dom";
+import "@styles/main_layout.scss"
+import { Outlet, useNavigate } from "react-router-dom";
 import { useAppSelector } from "@/store/store";
-import { useNavigate } from "react-router-dom";
+
+import logo from "/img/logo.png"
+
 
 const AuthLayout: FC = () => {
     const nav = useNavigate()
@@ -15,6 +18,13 @@ const AuthLayout: FC = () => {
 
     return (
         <>
+            <header>
+                <img src={logo} alt="test up" />
+                <nav>
+                    
+                </nav>
+                <button>Профиль</button>
+            </header>
           <Outlet />  
         </>
     )
