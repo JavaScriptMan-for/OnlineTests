@@ -1,18 +1,62 @@
+@use "fonts.scss";
+
+$color-link: rgb(5, 189, 155);
+$hover-color-link: rgb(120, 235, 214);
+
 header {
+    padding-left: 10px;
+    padding-right: 10px;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
+    height: 8vh;
+    margin-bottom: 50px;
 
     img {
-        width: 64px;
-        height: 64px;
+        width: 128px;
+        height: 128px;
     }
 
     nav {
+        display: flex;
+        gap: 10px;
 
+        a {
+            font-size: 30px;
+            font-family: "Ubuntu-Regular", sans-serif;
+            text-decoration: none;
+            color: $color-link;
+            transition: 200ms ease-in;
+
+            &:hover {
+                color: $hover-color-link;
+            }
+        }
     }
 
-    button {
+    #buttons {
+        display: flex;
+        gap: 10px;
 
+        button {
+            width: 148px;
+            height: 52px;
+            transition: 200ms ease-in;
+
+            border: none;
+            border-radius: 16px;
+            background-color: $color-link;
+            cursor: pointer;
+
+            color: white;
+            font-size: 18px;
+            font-family: "Ubuntu-Bold", sans-serif;
+            text-align: center;
+
+            &:hover {
+                background-color: $hover-color-link;
+            }
+        }
     }
 }
