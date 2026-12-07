@@ -1,6 +1,6 @@
-import { FC, useLayoutEffect } from 'react';
+import { FC, useEffect, useLayoutEffect } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { useAppDispatch } from './store/store';
 import { setUser, setIsAuth } from './store/auth.slice';
 import AuthMethods from './methods/auth.methods';
@@ -12,10 +12,13 @@ import NoAuthLayout from './layouts/NoAuth.layout';
 import MainPage from '@pages/Main.page';
 import Notfound from '@pages/Notfound';
 import AuthPage from './pages/Auth.page';
+import CreateTestPage from './pages/CreateTest.page';
+import TestConstructorPage from './pages/TestConstructor.page';
 
 const App: FC = () => {
 
   const dispatch = useAppDispatch()
+  const location = useLocation()
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['check-auth'],
@@ -62,6 +65,17 @@ const App: FC = () => {
   initAuth();
 }, [data, isLoading, isError])
 
+useEffect(() => {
+  const setTitle = (name: string) => document.title = name;
+
+  switch(location.pathname) {
+    case '/': setTitle('TestUp. Создавайте тесты быстро и удобно!'); break;
+    case '/create-test': setTitle('Панель создания тестов'); break;
+    case '/test-constructor': setTitle('Конструктор тестов'); break;
+    default: 'Страница не найдена'
+  }
+}, [location])
+
   return (
     <>
       <Routes>
@@ -71,6 +85,8 @@ const App: FC = () => {
 
         <Route path="/" element={<AuthLayout />}>
           <Route path='/' element={<MainPage />} />
+          <Route path='create-test' element={<CreateTestPage />} />
+          <Route path='test-constructor' element={<TestConstructorPage />} />
         </Route>
 
         <Route path="*" element={<Notfound />} />

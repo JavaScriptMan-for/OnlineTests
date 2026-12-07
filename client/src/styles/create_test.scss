@@ -1,0 +1,85 @@
+@use "fonts.scss";
+
+$h-color: rgb(5, 177, 145);
+
+#create-test-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-right: 20px;
+    padding-left: 20px;
+
+    h1 {
+        font-size: 40px;
+        font-family: "Ubuntu-Bold", sans-serif;
+        color: $h-color;
+        margin-bottom: 40px;
+    }
+
+    #add-test {
+        border: none;
+        border-radius: 20px;
+        width: 220px;
+        height: 5vh;
+        background-color: $h-color;
+        position: absolute;
+        right: 10px;
+        
+
+        color: white;
+        font-size: 20px;
+        font-family: "Ubuntu-Regular", sans-serif;
+    }
+
+    #your-tests {
+        display: grid;
+        grid-template-columns: repeat(3, 2fr);
+        gap: 10px;
+
+        .block {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            align-items: center;
+            border: 1px solid black;
+            border-radius: 10px;
+            width: 20vw;
+            height: 25vh;
+            
+            background: #5b6d73; 
+            backdrop-filter: blur(20px);            
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.2);
+
+            .test-name {
+                font-size: 30px;
+                font-family: "Ubuntu-Bold", sans-serif;
+                color: $h-color;
+                text-align: center;
+            }
+            .test-description {
+                font-size: 18px;
+                font-family: "Ubuntu-Regular", sans-serif;
+                color: white;
+                display: inline-block;
+                width: 15vw;      
+                white-space: normal;
+                word-wrap: break-word;  
+                overflow-wrap: break-word;
+            }
+            .test-show-button {
+                width: 150px;
+                height: 60px;
+                border-radius: 20px;
+                border: none;
+                background-color: $h-color;
+                color: white;
+                font-size: 20px;
+                font-family: "Ubuntu-Regular", sans-serif;
+                text-align: center;
+            }
+        }
+    }
+}
