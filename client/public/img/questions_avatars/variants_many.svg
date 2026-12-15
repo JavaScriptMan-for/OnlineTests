@@ -1,0 +1,73 @@
+<svg width="800" height="400" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="400">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EEF4FF"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F8CFF"/>
+      <stop offset="100%" stop-color="#6E56FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="400" rx="24" fill="url(#bg)" />
+
+  <!-- Decorative elements -->
+  <circle cx="680" cy="85" r="120" fill="#4F8CFF" opacity="0.06"/>
+  <circle cx="120" cy="340" r="90" fill="#6E56FF" opacity="0.05"/>
+
+  <!-- Checkmark pattern -->
+  <g opacity="0.08">
+    <path
+      d="M620 180L655 215L730 140"
+      stroke="#4F8CFF"
+      stroke-width="24"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- Answer list -->
+  <g transform="translate(80 70)">
+
+    <!-- Checked -->
+    <rect x="0" y="0" width="34" height="34" rx="8" fill="url(#accent)"/>
+    <path
+      d="M9 18L15 24L26 11"
+      stroke="white"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <rect x="55" y="7" width="270" height="20" rx="10" fill="#4F8CFF" opacity="0.18"/>
+
+    <!-- Unchecked -->
+    <rect x="0" y="70" width="34" height="34" rx="8" stroke="#CBD5E1" stroke-width="3"/>
+    <rect x="55" y="77" width="330" height="20" rx="10" fill="#CBD5E1"/>
+
+    <!-- Checked -->
+    <rect x="0" y="140" width="34" height="34" rx="8" fill="url(#accent)"/>
+    <path
+      d="M9 158L15 164L26 151"
+      stroke="white"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <rect x="55" y="147" width="240" height="20" rx="10" fill="#4F8CFF" opacity="0.18"/>
+
+    <!-- Checked -->
+    <rect x="0" y="210" width="34" height="34" rx="8" fill="url(#accent)"/>
+    <path
+      d="M9 228L15 234L26 221"
+      stroke="white"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <rect x="55" y="217" width="300" height="20" rx="10" fill="#4F8CFF" opacity="0.18"/>
+
+  </g>
+</svg>

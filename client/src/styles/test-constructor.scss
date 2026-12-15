@@ -1,0 +1,48 @@
+@use "fonts.scss";
+
+#test-constructor {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 84vh;
+    padding-top: 10px;
+
+    #desktop {
+        display: flex;
+        width: 70vw;
+        background-color: whitesmoke;
+        overflow-y: scroll;
+        margin-right: 15px;
+    }
+    #panel {
+        display: grid;
+        grid-template-columns: repeat(2, 0.5fr);
+        overflow-y: scroll;
+        
+        align-content: start;
+        gap: 5px;
+
+        .quest {
+            display: flex;
+            user-select: none;
+            cursor: grab;
+            justify-content: center;
+            align-items: center;
+            height: 20vh;
+            border: 5px solid rgb(110, 86, 255);
+            border-radius: 15px;
+
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            .quest-name {
+                font-size: 30px;
+                font-family: "Ubuntu-Bold", sans-serif;
+                text-align: center;
+                color: rgb(66, 34, 243);
+                opacity: 0.7;
+            }
+        }
+    }
+}

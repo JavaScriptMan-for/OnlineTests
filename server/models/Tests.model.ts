@@ -80,11 +80,13 @@ export class Written extends Question {
     public override type_question = 'written' as const;
     public answer: string;
     public true_answer: string;
+    public isImage: boolean = false;
 
-    constructor(quest_id: number, name: string, answer: string, true_answer: string) {
+    constructor(quest_id: number, name: string, answer: string, true_answer: string, isImage?: boolean) {
         super(name, quest_id, 'written');
         this.answer = answer;
         this.true_answer = true_answer;
+        this.isImage = isImage || false
     }
 }
 
@@ -103,15 +105,17 @@ export interface ITest {
     name: string,
     description?: string,
     maxPoints: number,
-    questions: (VariantOne | VariantsMany | Written | Comparison | Extended)[]
+    questions: (VariantOne | VariantsMany | Written | Comparison | Extended)[],
+    images?: string[]
 }
 
-const Test = new Schema<ITest>({
+const Test = new Schema<Omit<ITest, 'file'>>({
     userId: {type: Types.ObjectId, required: true},
     name: {type: String, required: true},
     description: {type: String, required: false},
     maxPoints: {type: Number, required: true},
-    questions: {type: Schema.Types.Mixed, required: true}
+    questions: {type: Schema.Types.Mixed, required: true},
+    images: {type: Array, required: false}
 })
 
 export default model('Test', Test)

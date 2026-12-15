@@ -12,7 +12,14 @@ class TestsController {
 
             //Проверка валидности каждого вопроса
             const validation_error_message = "Не валидные данные!"
+            const maybeImageQuestionsTypes = ['variant_one', 'variants_many', 'written']
+
             for(const el of questions) { 
+                if(maybeImageQuestionsTypes.includes(el.type_question)) {
+                    if(!('isImage' in el)) return res.status(500).json({message: validation_error_message})
+                }
+
+
                 if(el.type_question == 'variant_one') {
                     if('variants' in el && 'true_variant' in el) {
                         if(Array.isArray(el['variants'])) continue;
@@ -28,7 +35,7 @@ class TestsController {
                     }
                 }
                 if(el.type_question == 'comparison') {
-                    const fields = ['title_first_row', 'title_second_row', 'first_row', 'second_row', 'true_variants']
+                    const fields = ['title_first_row', 'title_second_row', 'first_row', 'second_row', 'true_variants', "isImage1", 'isImage2']
                     if(fields.every((item) => item in el) && Array.isArray(el['first_row']) && Array.isArray(el['second_row'])) {
                         continue
                     } else {
@@ -53,12 +60,23 @@ class TestsController {
                 }
             }
 
+            const files = req.files;
+            const filenames: string[] = []
+
+            if(Array.isArray(files) && files) {
+                files.forEach((file: Express.Multer.File) => {
+                    filenames.push(file.filename)
+                })
+            }
+
+       
             const test = new Test({
                 userId: user.userId,
                 name,
                 description,
                 maxPoints,
-                questions
+                questions,
+                images: files && filenames.length > 0 ? filenames : null
             })
 
             if(!test) return res.status(400).json({message: "Не удалось создать тест"})

@@ -21,7 +21,7 @@ export interface ReturnedAuthData {
 
 //tests
 
-type QuestionType = 'variant_one' | 'variants_many' | 'comparison' | 'written' | 'extended'
+export type QuestionType = 'variant_one' | 'variants_many' | 'comparison' | 'written' | 'extended'
 
 export class Question {
     public name: string;
@@ -125,5 +125,6 @@ export interface ITest {
     name: string,
     description?: string,
     maxPoints: number,
-    questions: (VariantOne | VariantsMany | Written | Comparison | Extended)[]
+    questions: (VariantOne | VariantsMany | Written | Comparison | Extended)[],
+    file?: File
 }

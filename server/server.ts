@@ -13,6 +13,7 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 app.use(cookie_parser())
+app.use(express.static('uploads/'))
 
 //Routes
 app.use('/api', auth_router)

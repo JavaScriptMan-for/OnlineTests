@@ -1,0 +1,71 @@
+<svg width="800" height="400" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="400">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EEF4FF"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F8CFF"/>
+      <stop offset="100%" stop-color="#6E56FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="400" rx="24" fill="url(#bg)"/>
+
+  <!-- Decorative elements -->
+  <circle cx="700" cy="80" r="120" fill="#4F8CFF" opacity="0.06"/>
+  <circle cx="120" cy="320" r="100" fill="#6E56FF" opacity="0.05"/>
+
+  <!-- Decorative document -->
+  <g opacity="0.08">
+    <rect x="590" y="90" width="110" height="140" rx="12" fill="#4F8CFF"/>
+    <rect x="610" y="120" width="70" height="8" rx="4" fill="white"/>
+    <rect x="610" y="145" width="55" height="8" rx="4" fill="white"/>
+    <rect x="610" y="170" width="65" height="8" rx="4" fill="white"/>
+    <rect x="610" y="195" width="45" height="8" rx="4" fill="white"/>
+  </g>
+
+  <!-- Question -->
+  <rect x="80" y="70" width="280" height="18" rx="9" fill="#CBD5E1"/>
+  <rect x="80" y="100" width="220" height="18" rx="9" fill="#CBD5E1" opacity="0.7"/>
+
+  <!-- Textarea -->
+  <rect
+    x="80"
+    y="150"
+    width="470"
+    height="170"
+    rx="20"
+    fill="#FFFFFF"
+    stroke="#D7E1F0"
+    stroke-width="2"
+  />
+
+  <!-- Text lines -->
+  <rect x="115" y="185" width="320" height="12" rx="6" fill="#4F8CFF" opacity="0.18"/>
+  <rect x="115" y="215" width="380" height="12" rx="6" fill="#4F8CFF" opacity="0.18"/>
+  <rect x="115" y="245" width="350" height="12" rx="6" fill="#4F8CFF" opacity="0.18"/>
+  <rect x="115" y="275" width="260" height="12" rx="6" fill="#4F8CFF" opacity="0.18"/>
+
+  <!-- Cursor -->
+  <rect
+    x="385"
+    y="268"
+    width="3"
+    height="24"
+    rx="2"
+    fill="url(#accent)"
+  />
+
+  <!-- Accent corner -->
+  <rect
+    x="80"
+    y="314"
+    width="160"
+    height="6"
+    rx="3"
+    fill="url(#accent)"
+  />
+</svg>

@@ -1,0 +1,96 @@
+<svg width="800" height="400" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="400">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EEF4FF"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F8CFF"/>
+      <stop offset="100%" stop-color="#6E56FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="400" rx="24" fill="url(#bg)"/>
+
+  <!-- Decorative elements -->
+  <circle cx="700" cy="90" r="120" fill="#4F8CFF" opacity="0.06"/>
+  <circle cx="100" cy="320" r="100" fill="#6E56FF" opacity="0.05"/>
+
+  <!-- Large letter decoration -->
+  <g opacity="0.07">
+    <text
+      x="580"
+      y="280"
+      font-size="180"
+      font-family="Arial, sans-serif"
+      font-weight="700"
+      fill="#4F8CFF">
+      Aa
+    </text>
+  </g>
+
+  <!-- Question title -->
+  <rect
+    x="80"
+    y="90"
+    width="260"
+    height="18"
+    rx="9"
+    fill="#CBD5E1"
+  />
+
+  <rect
+    x="80"
+    y="125"
+    width="180"
+    height="18"
+    rx="9"
+    fill="#CBD5E1"
+    opacity="0.7"
+  />
+
+  <!-- Input -->
+  <rect
+    x="80"
+    y="190"
+    width="420"
+    height="80"
+    rx="18"
+    fill="#FFFFFF"
+    stroke="#D7E1F0"
+    stroke-width="2"
+  />
+
+  <!-- Word -->
+  <rect
+    x="120"
+    y="220"
+    width="120"
+    height="22"
+    rx="11"
+    fill="url(#accent)"
+    opacity="0.25"
+  />
+
+  <!-- Cursor -->
+  <rect
+    x="255"
+    y="213"
+    width="4"
+    height="36"
+    rx="2"
+    fill="url(#accent)"
+  />
+
+  <!-- Input underline accent -->
+  <rect
+    x="80"
+    y="268"
+    width="180"
+    height="4"
+    rx="2"
+    fill="url(#accent)"
+  />
+</svg>
