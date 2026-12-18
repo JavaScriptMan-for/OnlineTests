@@ -13,28 +13,39 @@
         background-color: whitesmoke;
         overflow-y: scroll;
         margin-right: 15px;
+        z-index: 1;
     }
+    .drag-over {
+        background-color: rgb(189, 186, 186) !important;
+        backdrop-filter: blur(15px);
+    }
+
     #panel {
         display: grid;
         grid-template-columns: repeat(2, 0.5fr);
         overflow-y: scroll;
+        overflow-x: hidden;
         
         align-content: start;
         gap: 5px;
+    }
+}
 
-        .quest {
+.quest {
             display: flex;
             user-select: none;
-            cursor: grab;
+            cursor: pointer;
             justify-content: center;
             align-items: center;
             height: 20vh;
             border: 5px solid rgb(110, 86, 255);
             border-radius: 15px;
+            padding: 0;
 
             background-size: contain;
             background-position: center;
             background-repeat: no-repeat;
+            z-index: 2;
 
             .quest-name {
                 font-size: 30px;
@@ -44,5 +55,3 @@
                 opacity: 0.7;
             }
         }
-    }
-}

@@ -119,12 +119,16 @@ export class Extended extends Question {
     }
 }
 
+export type IQuestion = (VariantOne | VariantsMany | Comparison | Written | Extended)[]
+
 export interface ITest {
     _id: string,
     userId: string,
     name: string,
     description?: string,
     maxPoints: number,
-    questions: (VariantOne | VariantsMany | Written | Comparison | Extended)[],
+    questions: IQuestion,
     file?: File
 }
+
+

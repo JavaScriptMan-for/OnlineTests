@@ -1,22 +1,27 @@
 {
     "variant_one": {
         "name": "Вопрос с одним правильным вариантом ответа",
-        "avatar": "/img/questions_avatars/variant_one.svg"
+        "avatar": "/img/questions_avatars/variant_one.svg",
+        "type": "variant_one"
     },
     "variants_many": {
         "name": "Вопрос с несколькими правильными ответами",
-        "avatar": "/img/questions_avatars/variants_many.svg"
+        "avatar": "/img/questions_avatars/variants_many.svg",
+        "type": "variants_many"
     },
     "comparison": {
         "name": "Вопрос на сопоставление понятий",
-        "avatar": "/img/questions_avatars/comparison.svg"
+        "avatar": "/img/questions_avatars/comparison.svg",
+        "type": "comparison"
     },
     "written": {
         "name": "Терминологический вопрос",
-        "avatar": "/img/questions_avatars/written.svg"
+        "avatar": "/img/questions_avatars/written.svg",
+        "type": "written"
     },
     "extended": {
         "name": "Вопрос с развёрнутым ответом",
-        "avatar": "/img/questions_avatars/extended.svg"
+        "avatar": "/img/questions_avatars/extended.svg",
+        "type": "extended"
     }
 }
