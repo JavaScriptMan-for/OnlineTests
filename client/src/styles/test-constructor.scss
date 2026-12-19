@@ -55,3 +55,36 @@
                 opacity: 0.7;
             }
         }
+dialog {
+    &[open] {
+        display: flex;
+        flex-direction: column;
+    }
+    padding: 20px;
+    width: 50vw;
+    height: 60vh;
+    background-color: grey;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    z-index: 3;
+
+    &::backdrop {
+        background-color: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(15px);
+    }
+    
+    form {
+        display: flex;
+        flex-direction: column;
+
+        div {
+            display: flex;
+            flex-direction: row;
+        }
+    }
+
+
+}

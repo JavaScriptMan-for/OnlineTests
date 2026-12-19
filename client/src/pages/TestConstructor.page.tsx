@@ -1,23 +1,38 @@
 import { FC, useState } from "react";
 import "@/styles/test-constructor.scss"
 import Question from "@/components/Question";
-import { DndContext, DragOverlay, DragStartEvent } from "@dnd-kit/core";
+import { DndContext, DragOverlay, DragStartEvent, DragEndEvent } from "@dnd-kit/core";
 import Desktop from "@/components/Desktop";
-
+import { useAppDispatch } from "@/store/store";
+import { setCurrentType, addQuestion, removeQuestion } from "@/store/app.slice";
+import { QuestionType } from "@/types/server.types";
+import OneVariantForm from "@/components/dialog_forms/One_variant.form";
 
 const TestConstructorPage: FC = () => {
-
+    const dispatch = useAppDispatch()
     const [activeId, setActiveId] = useState<string | null>(null);
 
 
     const handleDragStart = (event: DragStartEvent) => {
         setActiveId(String(event.active.id));
-
     };
+
+    const handleDragEnd = (event: DragEndEvent) => {
+        if(event.over?.id == 'desktop') {
+            dispatch(setCurrentType(String(event.active.id) as QuestionType))
+            showModal()
+        }     
+    }
+
+    const showModal = () => {
+        const dialog: HTMLDialogElement | null = document.querySelector('#form-dialog')
+        dialog && dialog.showModal()
+    }
 
     return (
         <DndContext
         onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
         >
             <main id="test-constructor">  
                 <Desktop />
@@ -35,6 +50,9 @@ const TestConstructorPage: FC = () => {
                 <Question type={activeId as any} />
                 ) : null}
             </DragOverlay>
+            <dialog open={false} id="form-dialog">
+                <OneVariantForm />
+            </dialog>
         </DndContext>
     )
 }

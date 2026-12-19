@@ -4,7 +4,7 @@ import { IQuestion } from "@/types/server.types";
 
 const Desktop: FC = () => {
     const { setNodeRef, isOver } = useDroppable({id: "desktop"})
-    const [questions, setQuestions] = useState<IQuestion>([])
+
 
     return (
         <div
