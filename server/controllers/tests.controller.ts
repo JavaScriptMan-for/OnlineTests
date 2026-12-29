@@ -19,7 +19,6 @@ class TestsController {
                     if(!('isImage' in el)) return res.status(500).json({message: validation_error_message})
                 }
 
-
                 if(el.type_question == 'variant_one') {
                     if('variants' in el && 'true_variant' in el) {
                         if(Array.isArray(el['variants'])) continue;
