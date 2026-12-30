@@ -9,11 +9,14 @@
 
     #desktop {
         display: flex;
+        flex-direction: column;
+        gap: 15px;
         width: 70vw;
         background-color: whitesmoke;
         overflow-y: scroll;
         margin-right: 15px;
         z-index: 1;
+        padding: 20px;
     }
     .drag-over {
         background-color: rgb(189, 186, 186) !important;
@@ -212,6 +215,7 @@ dialog {
             }
             .move-up-button, .move-down-button, .delete-button, .is-true-variant {
                 width: 3vw;
+                height: 4vh;
             }
             .move-down-button {
                 transform: rotate(180deg);
@@ -222,7 +226,7 @@ dialog {
         }
         button {
             width: 6vw;
-            height: 4vh;
+            height: 5.5vh;
             outline: none;
             border: none;
             border-radius: 15px;

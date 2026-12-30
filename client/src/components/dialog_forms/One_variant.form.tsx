@@ -1,7 +1,12 @@
 import React, { FC, useState } from 'react';
 import Select from '../Select';
+import FileUploader from "@/components/FileUploader";
 import delete_icon from '/img/delete_icon.svg';
 import move_icon from '/img/move_icon.svg';
+
+import { useAppDispatch } from '@/store/store';
+import { addQuestion } from '@/store/app.slice';
+import { VariantOne } from '@/types/server.types';
 
 interface VariantProps {
   value: string | File;
@@ -17,7 +22,6 @@ interface VariantProps {
 }
 
 const Variant: FC<VariantProps> = ({ variant_id, value, input_type, is_true, onDelete, onUp, onDown, onChangeValue, onChangeType, onChangeIsTrue }) => {
-   
   return (
     <div
       id={`variant_${variant_id}`}
@@ -30,7 +34,10 @@ const Variant: FC<VariantProps> = ({ variant_id, value, input_type, is_true, onD
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => onChangeValue(e.target.value)}
         />
         : 
-        <input type="file" onChange={(e: React.ChangeEvent<HTMLInputElement>) => onChangeValue(e.target.value)}/>
+      <FileUploader
+        value={value instanceof File ? value : null}
+        onChange={(file: File | null) => onChangeValue(file ?? "")}
+      />
       }
       <Select
         placeholder="Text"
@@ -61,8 +68,12 @@ interface IVariantInput {
 
 const OneVariantForm: FC = () => {
   const [inputType, setInputType] = useState<string>('Text');
-
   const [variantsInputs, setVariantsInputs] = useState<IVariantInput[]>([]);
+  const [questId, setQuestId] = useState<number>(0)
+  const [name, setName] = useState<string | File>('')
+  const [images, setImages] = useState<File[]>([])
+
+  const dispatch = useAppDispatch()
 
   const addInput = () => {
     setVariantsInputs(prev => [...prev, { value: '', input_type: 'Text', id: prev.length, is_true: false }]);
@@ -134,14 +145,43 @@ const OneVariantForm: FC = () => {
   });
  }
 
+ const createQuestion = () => {
+  setQuestId(prev => prev + 1)
+  let isImage = false
+  const quest_name = typeof name == 'string' ? name : URL.createObjectURL(name)
+  if(name instanceof File) setImages(prev => [...prev, name])
+
+  const variants: string[] = variantsInputs.map((input) => {
+   let v: string;
+
+    if (input.value instanceof File) {
+      setImages(prev => [...prev, input.value as File])
+      v = URL.createObjectURL(input.value);
+      isImage = true
+    } else {
+      v = input.value;
+      isImage = false
+    }
+    return v
+  })
+
+  const true_variant = variantsInputs.find(item => item.is_true)?.id ?? 1;
+
+  const quest = new VariantOne(questId, quest_name, variants, true_variant, isImage)
+
+  dispatch(addQuestion(quest))
+  const dialog: HTMLDialogElement | null = document.querySelector('#form-dialog')
+  dialog && dialog.close()
+ }
+
   return (
     <form onSubmit={e => handleSubmit(e)}>
       <span className="field-form">Вопрос</span>
       <div className="question-name-input">
         {inputType == 'Text' ? (
-          <textarea placeholder="Введите вопрос..."></textarea>
+          <textarea value={typeof name == 'string' ? name : ''} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setName(e.target.value)} placeholder="Введите вопрос..."></textarea>
         ) : (
-          <input type="file" />
+          <FileUploader value={name instanceof File ? name : null} onChange={(file) => setName(file || '')}/>
         )}
         <Select
           placeholder="Text"
@@ -169,7 +209,7 @@ const OneVariantForm: FC = () => {
         <button id='add-variant' type="button" onClick={addInput}>
           Вариант ответа +
         </button>
-        <button id='create-question' type='button'>
+        <button id='create-question' type='button' onClick={createQuestion}>
           Добавить вопрос на рабочий стол
         </button>
       </div>
